@@ -11,12 +11,12 @@ import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.learning.util.Util;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.learning.algorithm.scoreAndSearch.cache.Cache;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.util.Util;
 
 /** This abstract class defines the basic elements of a metric.
  * @author joliva
