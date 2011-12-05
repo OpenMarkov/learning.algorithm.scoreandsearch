@@ -11,12 +11,12 @@ import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
-import org.openmarkov.core.learning.util.Util;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.learning.algorithm.scoreAndSearch.cache.Cache;
+import org.openmarkov.learning.algorithm.scoreAndSearch.metric.util.Util;
 
 /** This abstract class defines the basic elements of a metric.
  * @author joliva
@@ -268,12 +268,11 @@ public abstract class Metric implements PNUndoableEditListener{
     /** An undoable edit will happen.
      * @param event <code>UndoableEditEvent</code> that will happen
      */
-    public void undoableEditWillHappen (PNUndoableEditEvent event)
-    {
+    public void undoableEditWillHappen(PNUndoableEditEvent event){
         if (cache == null)
         {
             init ();
-        }
+        }        
     }
     
     /** 
@@ -282,6 +281,7 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param event <code>UndoableEditEvent</code> that happened
      */
     public void undoableEditHappened(UndoableEditEvent event) {
+        
         updateCache((PNEdit)event.getEdit ());
     }
 
@@ -337,26 +337,32 @@ public abstract class Metric implements PNUndoableEditListener{
      */
     private void updateCache (PNEdit edit)
     {
-
-        Class<?> pNEditClass = edit.getClass ();
-        try
+        if (cache == null)
         {
-            if (pNEditClass == AddLinkEdit.class)
-            {
-                cachedScore = score ((AddLinkEdit) edit, true);
-            }
-            else if (pNEditClass == RemoveLinkEdit.class)
-            {
-                cachedScore = score ((RemoveLinkEdit) edit, true);
-            }
-            else if (pNEditClass == InvertLinkEdit.class)
-            {
-                cachedScore = score ((InvertLinkEdit) edit, true);
-            }
+            init ();
         }
-        catch (Exception e)
+        else
         {
-            e.printStackTrace ();
+            Class<?> pNEditClass = edit.getClass ();
+            try
+            {
+                if (pNEditClass == AddLinkEdit.class)
+                {
+                    cachedScore = score ((AddLinkEdit) edit, true);
+                }
+                else if (pNEditClass == RemoveLinkEdit.class)
+                {
+                    cachedScore = score ((RemoveLinkEdit) edit, true);
+                }
+                else if (pNEditClass == InvertLinkEdit.class)
+                {
+                    cachedScore = score ((InvertLinkEdit) edit, true);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace ();
+            }
         }
         PNEdit updatedEdit;
         /* Obtain the destination node of the given edition */
