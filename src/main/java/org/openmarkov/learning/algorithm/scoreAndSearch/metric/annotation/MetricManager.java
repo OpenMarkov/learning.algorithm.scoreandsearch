@@ -46,7 +46,7 @@ public class MetricManager
      * @param name the algorithm name.
      * @return a learning algorithm.
      */
-    public final Class<? extends Metric> findMetricByName (String name)
+    public final Class<? extends Metric> getMetricByName (String name)
     {
         return metrics.get (name);
     }

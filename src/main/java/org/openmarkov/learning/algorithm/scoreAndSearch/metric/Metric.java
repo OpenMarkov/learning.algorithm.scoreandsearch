@@ -49,14 +49,18 @@ public abstract class Metric implements PNUndoableEditListener{
     // Constructor
     /**
      */
-    public Metric(ProbNet probNet, int[][] cases) {
+    public Metric() {
+    }
+    
+    //Methods
+    public void init(ProbNet probNet, int[][] cases)
+    {
         this.probNet = probNet;
         this.cases = cases;
 
         probNet.getPNESupport ().addUndoableEditListener (this);
     }
     
-    //Methods
     /**
      * Scores the node given a set of parents.
      * @param tablePotential
@@ -70,7 +74,7 @@ public abstract class Metric implements PNUndoableEditListener{
     public double score()
     {
         if(cache == null)
-            init();
+            initCache();
         return cachedScore;
     }
     
@@ -82,7 +86,7 @@ public abstract class Metric implements PNUndoableEditListener{
     public double score(PNEdit edit)
     {
         if(cache == null)
-            init();
+            initCache();
         
         double newScore = 0;
         Class<?> pNEditClass = edit.getClass ();
@@ -271,7 +275,7 @@ public abstract class Metric implements PNUndoableEditListener{
     public void undoableEditWillHappen(PNUndoableEditEvent event){
         if (cache == null)
         {
-            init ();
+            initCache ();
         }        
     }
     
@@ -281,12 +285,17 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param event <code>UndoableEditEvent</code> that happened
      */
     public void undoableEditHappened(UndoableEditEvent event) {
-        
-        updateCache((PNEdit)event.getEdit ());
+        if(BaseLinkEdit.class.isAssignableFrom (event.getEdit().getClass ()))
+        {
+            updateCache((BaseLinkEdit)event.getEdit ());
+        }
     }
 
     public void undoEditHappened(PNUndoableEditEvent event) {
-        updateCache((PNEdit)event.getEdit ());
+        if(BaseLinkEdit.class.isAssignableFrom (event.getEdit().getClass ()))
+        {
+            updateCache((BaseLinkEdit)event.getEdit ());
+        }
     }    
     
     /**
@@ -302,7 +311,7 @@ public abstract class Metric implements PNUndoableEditListener{
     /**
      * Fills cache with data    
      */
-    private void init()
+    private void initCache()
     {
         this.cache = new Cache();
         cachedNodeScores = new HashMap<String, Double>();
@@ -335,26 +344,26 @@ public abstract class Metric implements PNUndoableEditListener{
      * learnedNet.
      * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
-    private void updateCache (PNEdit edit)
+    private void updateCache (BaseLinkEdit edit)
     {
         if (cache == null)
         {
-            init ();
+            initCache ();
         }
         else
         {
-            Class<?> pNEditClass = edit.getClass ();
+            Class<?> editClass = edit.getClass ();
             try
             {
-                if (pNEditClass == AddLinkEdit.class)
+                if (editClass == AddLinkEdit.class)
                 {
                     cachedScore = score ((AddLinkEdit) edit, true);
                 }
-                else if (pNEditClass == RemoveLinkEdit.class)
+                else if (editClass == RemoveLinkEdit.class)
                 {
                     cachedScore = score ((RemoveLinkEdit) edit, true);
                 }
-                else if (pNEditClass == InvertLinkEdit.class)
+                else if (editClass == InvertLinkEdit.class)
                 {
                     cachedScore = score ((InvertLinkEdit) edit, true);
                 }
@@ -366,7 +375,7 @@ public abstract class Metric implements PNUndoableEditListener{
         }
         PNEdit updatedEdit;
         /* Obtain the destination node of the given edition */
-        Variable head = ((BaseLinkEdit) edit).getVariable2 ();
+        Variable head = edit.getVariable2 ();
         /*
          * Score all the links that have as destination the destination node of
          * the bestEdition
@@ -394,7 +403,7 @@ public abstract class Metric implements PNUndoableEditListener{
          */
         if (edit.getClass () == InvertLinkEdit.class)
         {
-            Variable head2 = ((BaseLinkEdit) edit).getVariable1 ();
+            Variable head2 = edit.getVariable1 ();
             for (Variable tail : probNet.getVariables ())
             {
                 if ((!tail.equals (head2))

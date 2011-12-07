@@ -30,9 +30,11 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
                                     int[][] cases, 
                                     EditionsGenerator editionsGenerator,
                                     Metric metric,
-                                    double alpha)
+                                    Double alpha)
     {
         super (probNet, cases, editionsGenerator, alpha);
+        this.metric = metric;
+        this.metric.init (probNet, cases);
     }
 
 	/**
