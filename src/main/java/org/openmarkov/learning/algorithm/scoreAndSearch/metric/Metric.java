@@ -17,7 +17,6 @@ import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.BaseLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.learning.util.Util;
@@ -303,7 +302,7 @@ public abstract class Metric implements PNUndoableEditListener{
     public void undoEditHappened(UndoableEditEvent event) {
         if(BaseLinkEdit.class.isAssignableFrom (event.getEdit().getClass ()))
         {
-            updateCache((BaseLinkEdit)event.getEdit ());
+            updateCache(((BaseLinkEdit)event.getEdit()).getUndoEdit ());
         }
     }    
     
