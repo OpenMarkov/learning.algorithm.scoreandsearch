@@ -11,6 +11,7 @@ package org.openmarkov.learning.algorithm.scoreAndSearch;
 
 import org.openmarkov.core.learning.algorithm.LearningAlgorithm;
 import org.openmarkov.core.learning.editionsgenerator.EditionsGenerator;
+import org.openmarkov.core.learning.util.ModelNetUse;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 
@@ -50,7 +51,7 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
 	 * Initializes the algorithm
 	 */
     @Override
-    public void init() {
+    public void init(ModelNetUse modelNetUse) {
     	// Do nothing
     }
 
