@@ -9,11 +9,11 @@
 
 package org.openmarkov.learning.algorithm.scoreAndSearch;
 
-import org.openmarkov.core.learning.algorithm.LearningAlgorithm;
-import org.openmarkov.core.learning.editionsgenerator.EditionsGenerator;
-import org.openmarkov.core.learning.util.ModelNetUse;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
+import org.openmarkov.learning.core.editionsgenerator.EditionsGenerator;
+import org.openmarkov.learning.core.util.ModelNetUse;
 
 /** This class implements the basic structure of any algorithm based on the
  * score-and-search approach.
