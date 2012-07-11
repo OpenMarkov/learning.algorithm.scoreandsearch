@@ -13,6 +13,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.editionsgenerator.EditionsGenerator;
+import org.openmarkov.learning.core.io.CaseDatabase;
 import org.openmarkov.learning.core.util.ModelNetUse;
 
 /** This class implements the basic structure of any algorithm based on the
@@ -37,14 +38,14 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
      * @param cases
      */
     public ScoreAndSearchAlgorithm (ProbNet probNet, 
-                                    int[][] cases, 
+                                    CaseDatabase caseDatabase,
                                     EditionsGenerator editionsGenerator,
                                     Metric metric,
                                     Double alpha)
     {
-        super (probNet, cases, editionsGenerator, alpha);
+        super (probNet, caseDatabase, editionsGenerator, alpha);
         this.metric = metric;
-        this.metric.init (probNet, cases);
+        this.metric.init (probNet, caseDatabase.getCases ());
     }
 
 	/**
