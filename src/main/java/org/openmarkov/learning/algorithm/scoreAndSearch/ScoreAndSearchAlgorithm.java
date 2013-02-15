@@ -46,12 +46,4 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
         this.metric.init (probNet, caseDatabase.getCases ());
     }
 
-	/**
-	 * Initializes the algorithm
-	 */
-    @Override
-    public void init(ModelNetUse modelNetUse) {
-    	// Do nothing
-    }
-
 }
