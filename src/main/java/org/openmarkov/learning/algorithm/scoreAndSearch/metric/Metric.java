@@ -70,11 +70,12 @@ public abstract class Metric implements PNUndoableEditListener{
     }
     
     /**
-     * Scores the node given a set of parents.
-     * @param tablePotential
-     * @return
+     * Scores the node based on a table potential with the absolute 
+     * frequencies of the values of the child node given the parent nodes.
+     * @param nodePotential
+     * @return score for the node
      */
-    public abstract double score(TablePotential tablePotential);
+    public abstract double score(TablePotential nodePotential);
 
     /**
      * Scores the associated network. 
@@ -134,7 +135,8 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         
         lastNodeScore = cachedNodeScores.get(destinationNode.getName());
-        newNodeScore = scoreNode(destinationNode, originNode, false);
+        TablePotential absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, cases, destinationNode, originNode);
+        newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -167,7 +169,8 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         
         lastNodeScore = cachedNodeScores.get(destinationNode.getName());
-        newNodeScore = scoreNodeRemovingLink(destinationNode, originNode, false);
+        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, cases, destinationNode, originNode);
+        newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -199,8 +202,9 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         double result;
         lastNodeScore = cachedNodeScores.get (initialDestinationNode.getName ());
-        newNodeScore = scoreNodeRemovingLink (initialDestinationNode,
-                                              initialOriginNode, false);
+        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, cases, initialDestinationNode, initialOriginNode);
+        newNodeScore = scoreNode (initialDestinationNode,
+                                              absFrequencies, false);
         /*
          * If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -213,8 +217,8 @@ public abstract class Metric implements PNUndoableEditListener{
         }
         result = newNodeScore - lastNodeScore;
         lastNodeScore = cachedNodeScores.get (((ProbNode) initialOriginNode).getName ());
-        newNodeScore = scoreNode (initialOriginNode, initialDestinationNode,
-                                  false);
+        absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, cases, initialOriginNode, initialDestinationNode);
+        newNodeScore = scoreNode (initialOriginNode, absFrequencies, false);
         /*
          * If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -240,10 +244,10 @@ public abstract class Metric implements PNUndoableEditListener{
      * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     protected double scoreNode (ProbNode node,
-                                ProbNode extraParent,
+                                TablePotential absFrequencies,
                                 boolean change)
     {
-        double nodeScore =  score(Util.getAbsoluteFreqExtraParent (probNet, cases, node, extraParent));
+        double nodeScore =  score(absFrequencies);
 
         /* Store the entropy of the node to avoid repeating the calculations */
         if (change)
@@ -252,30 +256,6 @@ public abstract class Metric implements PNUndoableEditListener{
         }
         return nodeScore;
     }
-
-    /**
-     * Scores the given node without the removed parent given.
-     * @param node <code>ProbNode</code>
-     * @param removedParent <code>ProbNode</code>
-     * @param change <code>boolean</code> indicates whether the edition is
-     *            definitive (UndoableEditHappend called this method) or not.
-     * @return <code>double</code> score of the node without the given parent
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
-     */
-    protected double scoreNodeRemovingLink (ProbNode node,
-                                            ProbNode removedParent,
-                                            boolean change)
-    {
-        double nodeScore =  score(Util.getAbsoluteFreqRemovingParent (probNet, cases, node, removedParent));
-
-        /* Store the entropy of the node to avoid repeating the calculations */
-        if (change)
-        {
-            cachedNodeScores.put (node.getName (), new Double (nodeScore));
-        }
-        return nodeScore;
-    }
-    
     
     /** An undoable edit will happen.
      * @param event <code>UndoableEditEvent</code> that will happen
@@ -327,7 +307,7 @@ public abstract class Metric implements PNUndoableEditListener{
         
         cachedScore = 0;
         for (ProbNode node : probNet.getProbNodes()){
-            cachedScore += scoreNode(node, null, true);
+            cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent (probNet, cases, node, null), true);
         }          
         PNEdit edit;
         for (Variable tail : probNet.getVariables ())
