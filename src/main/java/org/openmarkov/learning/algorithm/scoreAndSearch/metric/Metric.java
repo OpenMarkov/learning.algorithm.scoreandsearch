@@ -80,11 +80,23 @@ public abstract class Metric implements PNUndoableEditListener{
     /**
      * Scores the associated network. 
      */    
-    public double score()
+    public double getScore()
     {
         if(cache == null)
             initCache();
         return cachedScore;
+    }
+
+    /**
+     * Scores the associated network given the edit.
+     * @param edit
+     * @return
+     */
+    public double getScore(PNEdit edit)
+    {
+        if(cache == null)
+            initCache();
+        return cache.getScore (edit);
     }
     
     /**
@@ -92,11 +104,8 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param edit
      * @return
      */
-    public double score(PNEdit edit)
+    protected double score(PNEdit edit)
     {
-        if(cache == null)
-            initCache();
-        
         double newScore = 0;
         Class<?> pNEditClass = edit.getClass ();
         if (pNEditClass == AddLinkEdit.class)

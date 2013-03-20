@@ -74,7 +74,7 @@ public class Cache{
 	 * @param PNEdit edition whose score we want to get.
 	 * @return cache value
 	 */
-	public double getScore(ProbNet learnedNet, PNEdit edit) {
+	public double getScore(PNEdit edit) {
 	    Variable tail = ((BaseLinkEdit)edit).getVariable1 ();
         Variable head = ((BaseLinkEdit)edit).getVariable2 ();
 	    
