@@ -13,7 +13,6 @@ import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
-import org.openmarkov.learning.core.util.ModelNetUse;
 
 /** This class implements the basic structure of any algorithm based on the
  * score-and-search approach.
