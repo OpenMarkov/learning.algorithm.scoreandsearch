@@ -134,7 +134,6 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param change <code>boolean</code> indicates whether the edition is 
      * definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the net with the given edition
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     protected double score(AddLinkEdit edition, boolean change) {
         
@@ -168,7 +167,6 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param change <code>boolean</code> indicates wheter the edition is 
      * definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the net with the given edition
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     protected double score(RemoveLinkEdit edition, boolean change) {
         ProbNode destinationNode = probNet.getProbNode(
@@ -202,7 +200,6 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param change <code>boolean</code> indicates whether the edition is 
      * definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the net with the given edition
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     protected double score(InvertLinkEdit edition, boolean change) {
         ProbNode initialDestinationNode = probNet.getProbNode (edition.getVariable2 ());
@@ -250,7 +247,6 @@ public abstract class Metric implements PNUndoableEditListener{
      * @param change <code>boolean</code> indicates whether the edition is
      *            definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the node with the given parent
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     protected double scoreNode (ProbNode node,
                                 TablePotential absFrequencies,
@@ -339,7 +335,6 @@ public abstract class Metric implements PNUndoableEditListener{
      * Method to update the cache after doing an edition to the learnedNet.
      * @param bestEdition <code>PNEdit</code> last edition done to the 
      * learnedNet.
-     * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
     private void updateCache (BaseLinkEdit edit)
     {
