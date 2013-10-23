@@ -10,6 +10,7 @@
 package org.openmarkov.learning.algorithm.scoreAndSearch.metric;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.event.UndoableEditEvent;
 
@@ -19,6 +20,7 @@ import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
@@ -44,7 +46,7 @@ public abstract class Metric implements PNUndoableEditListener{
     protected ProbNet probNet;   
     
     /** Case database we are using for learning*/
-    protected int[][] cases;      
+    protected CaseDatabase caseDatabase;      
     
     /** Current Score */
     protected double cachedScore;
@@ -52,7 +54,7 @@ public abstract class Metric implements PNUndoableEditListener{
     /** HashMap with the score of each node. (We do not want to
      * recalculate the score of all the nodes of the net every time
      * we make an edition)*/
-    protected HashMap<String, Double> cachedNodeScores;     
+    protected Map<String, Double> cachedNodeScores;     
     
     // Constructor
     /**
@@ -61,10 +63,10 @@ public abstract class Metric implements PNUndoableEditListener{
     }
     
     //Methods
-    public void init(ProbNet probNet, int[][] cases)
+    public void init(ProbNet probNet, CaseDatabase caseDatabase)
     {
         this.probNet = probNet;
-        this.cases = cases;
+        this.caseDatabase = caseDatabase;
 
         probNet.getPNESupport ().addUndoableEditListener (this);
     }
@@ -143,7 +145,7 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         
         lastNodeScore = cachedNodeScores.get(destinationNode.getName());
-        TablePotential absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, cases, destinationNode, originNode);
+        TablePotential absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, caseDatabase, destinationNode, originNode);
         newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
@@ -176,7 +178,7 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         
         lastNodeScore = cachedNodeScores.get(destinationNode.getName());
-        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, cases, destinationNode, originNode);
+        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, caseDatabase, destinationNode, originNode);
         newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
@@ -208,7 +210,7 @@ public abstract class Metric implements PNUndoableEditListener{
         double newNodeScore;
         double result;
         lastNodeScore = cachedNodeScores.get (initialDestinationNode.getName ());
-        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, cases, initialDestinationNode, initialOriginNode);
+        TablePotential absFrequencies = Util.getAbsoluteFreqRemovingParent (probNet, caseDatabase, initialDestinationNode, initialOriginNode);
         newNodeScore = scoreNode (initialDestinationNode,
                                               absFrequencies, false);
         /*
@@ -223,7 +225,7 @@ public abstract class Metric implements PNUndoableEditListener{
         }
         result = newNodeScore - lastNodeScore;
         lastNodeScore = cachedNodeScores.get (((ProbNode) initialOriginNode).getName ());
-        absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, cases, initialOriginNode, initialDestinationNode);
+        absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, caseDatabase, initialOriginNode, initialDestinationNode);
         newNodeScore = scoreNode (initialOriginNode, absFrequencies, false);
         /*
          * If change is true it's because we have to update the probNet values
@@ -312,7 +314,7 @@ public abstract class Metric implements PNUndoableEditListener{
         
         cachedScore = 0;
         for (ProbNode node : probNet.getProbNodes()){
-            cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent (probNet, cases, node, null), true);
+            cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent (probNet, caseDatabase, node, null), true);
         }          
         PNEdit edit;
         for (Variable tail : probNet.getVariables ())

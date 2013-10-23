@@ -42,7 +42,7 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
     {
         super (probNet, caseDatabase, alpha);
         this.metric = metric;
-        this.metric.init (probNet, caseDatabase.getCases ());
+        this.metric.init (probNet, caseDatabase);
     }
 
 }
