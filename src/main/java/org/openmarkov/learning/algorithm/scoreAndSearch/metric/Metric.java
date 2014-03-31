@@ -22,7 +22,7 @@ import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.learning.algorithm.scoreAndSearch.cache.Cache;
@@ -139,8 +139,8 @@ public abstract class Metric implements PNUndoableEditListener{
      */
     protected double score(AddLinkEdit edition, boolean change) {
         
-        ProbNode destinationNode = probNet.getProbNode(edition.getVariable2());
-        ProbNode originNode = probNet.getProbNode(edition.getVariable1());
+        Node destinationNode = probNet.getNode(edition.getVariable2());
+        Node originNode = probNet.getNode(edition.getVariable1());
         double lastNodeScore;
         double newNodeScore;
         
@@ -171,9 +171,9 @@ public abstract class Metric implements PNUndoableEditListener{
      * @return <code>double</code> score of the net with the given edition
      */
     protected double score(RemoveLinkEdit edition, boolean change) {
-        ProbNode destinationNode = probNet.getProbNode(
+        Node destinationNode = probNet.getNode(
                 edition.getVariable2());
-        ProbNode originNode = probNet.getProbNode(edition.getVariable1());
+        Node originNode = probNet.getNode(edition.getVariable1());
         double lastNodeScore;
         double newNodeScore;
         
@@ -204,8 +204,8 @@ public abstract class Metric implements PNUndoableEditListener{
      * @return <code>double</code> score of the net with the given edition
      */
     protected double score(InvertLinkEdit edition, boolean change) {
-        ProbNode initialDestinationNode = probNet.getProbNode (edition.getVariable2 ());
-        ProbNode initialOriginNode = probNet.getProbNode (edition.getVariable1 ());
+        Node initialDestinationNode = probNet.getNode (edition.getVariable2 ());
+        Node initialOriginNode = probNet.getNode (edition.getVariable1 ());
         double lastNodeScore;
         double newNodeScore;
         double result;
@@ -224,7 +224,7 @@ public abstract class Metric implements PNUndoableEditListener{
                                   new Double (newNodeScore));
         }
         result = newNodeScore - lastNodeScore;
-        lastNodeScore = cachedNodeScores.get (((ProbNode) initialOriginNode).getName ());
+        lastNodeScore = cachedNodeScores.get (((Node) initialOriginNode).getName ());
         absFrequencies = Util.getAbsoluteFreqExtraParent (probNet, caseDatabase, initialOriginNode, initialDestinationNode);
         newNodeScore = scoreNode (initialOriginNode, absFrequencies, false);
         /*
@@ -250,7 +250,7 @@ public abstract class Metric implements PNUndoableEditListener{
      *            definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the node with the given parent
      */
-    protected double scoreNode (ProbNode node,
+    protected double scoreNode (Node node,
                                 TablePotential absFrequencies,
                                 boolean change)
     {
@@ -313,7 +313,7 @@ public abstract class Metric implements PNUndoableEditListener{
         cache.flush (probNet);
         
         cachedScore = 0;
-        for (ProbNode node : probNet.getProbNodes()){
+        for (Node node : probNet.getNodes()){
             cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent (probNet, caseDatabase, node, null), true);
         }          
         PNEdit edit;
@@ -323,7 +323,7 @@ public abstract class Metric implements PNUndoableEditListener{
             {
                 if ((!tail.equals (head)) && (!isFixedLink (probNet, tail, head)))
                 {
-                    if (!probNet.getProbNode (head).isParent (probNet.getProbNode (tail)))
+                    if (!probNet.getNode (head).isParent (probNet.getNode (tail)))
                         edit = new AddLinkEdit (probNet, tail, head, true);
                     else
                         edit = new RemoveLinkEdit (probNet, tail, head, true);
@@ -378,7 +378,7 @@ public abstract class Metric implements PNUndoableEditListener{
         {
             if ((!tail.equals (head)) && (!isFixedLink (probNet, tail, head)))
             {
-                if (!probNet.getProbNode (head).isParent (probNet.getProbNode (tail)))
+                if (!probNet.getNode (head).isParent (probNet.getNode (tail)))
                 {
                     updatedEdit = new AddLinkEdit (probNet, tail, head, true);
                 }
@@ -403,7 +403,7 @@ public abstract class Metric implements PNUndoableEditListener{
                 if ((!tail.equals (head2))
                     && (!isFixedLink (probNet, tail, head2)))
                 {
-                    if (!probNet.getProbNode (head2).getNode ().isParent (probNet.getProbNode (tail).getNode ()))
+                    if (!probNet.getNode (head2).isParent (probNet.getNode (tail)))
                     {
                         updatedEdit = new AddLinkEdit (probNet, tail, head2,
                                                        true);
