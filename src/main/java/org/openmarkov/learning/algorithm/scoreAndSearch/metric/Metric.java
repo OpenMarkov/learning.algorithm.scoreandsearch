@@ -244,8 +244,8 @@ public abstract class Metric implements PNUndoableEditListener{
     
     /**
      * Scores the given node with the new parent given.
-     * @param node <code>ProbNode</code>
-     * @param extraParent <code>ProbNode</code>
+     * @param node <code>Node</code>
+     * @param extraParent <code>Node</code>
      * @param change <code>boolean</code> indicates whether the edition is
      *            definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the node with the given parent
