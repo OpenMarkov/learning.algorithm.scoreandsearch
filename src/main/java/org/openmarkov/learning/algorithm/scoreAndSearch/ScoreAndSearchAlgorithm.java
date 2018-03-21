@@ -25,14 +25,7 @@ public abstract class ScoreAndSearchAlgorithm extends LearningAlgorithm {
     
     /** Metric used as heuristic */
     protected Metric metric;    
-    
-    /**
-     * Constructor for ScoreAndSearchAlgorithm.
-     * @param learnedNet
-     * @param modelNet
-     * @param editionsGenerator
-     * @param cases
-     */
+
     public ScoreAndSearchAlgorithm (ProbNet probNet, 
                                     CaseDatabase caseDatabase,
                                     Metric metric,

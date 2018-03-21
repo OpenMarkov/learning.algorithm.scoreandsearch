@@ -243,7 +243,7 @@ public abstract class Metric implements PNUndoableEditListener{
     /**
      * Scores the given node with the new parent given.
      * @param node <code>Node</code>
-     * @param extraParent <code>Node</code>
+     * @param absFrequencies
      * @param change <code>boolean</code> indicates whether the edition is
      *            definitive (UndoableEditHappend called this method) or not.
      * @return <code>double</code> score of the node with the given parent
@@ -333,8 +333,7 @@ public abstract class Metric implements PNUndoableEditListener{
     
     /**
      * Method to update the cache after doing an edition to the learnedNet.
-     * @param bestEdition <code>PNEdit</code> last edition done to the 
-     * learnedNet.
+     * @param edit
      */
     private void updateCache (BaseLinkEdit edit)
     {
