@@ -14,12 +14,9 @@ import java.lang.annotation.Target;
 
 /**
  * Annotation definition for Metric class
- * @author Inigo
  *
+ * @author Inigo
  */
-@Retention(RetentionPolicy.RUNTIME)
-@Target (ElementType.TYPE)
-public @interface MetricType
-{
-    String name();
+@Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE) public @interface MetricType {
+	String name();
 }
