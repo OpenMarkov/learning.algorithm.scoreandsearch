@@ -51,7 +51,7 @@ public class Cache{
     }
 
 	/** Set the score of a given edition.
-	 * @param PNEdit edition whose value is going to be put in the cache
+	 * @param edit edition whose value is going to be put in the cache
 	 * @param fValue value to put in cache
 	 */
 	public void cacheScore(PNEdit edit, double fValue) {
@@ -69,7 +69,7 @@ public class Cache{
 	} // put 
 
 	/** Obtain the score of a given edition.
-	 * @param PNEdit edition whose score we want to get.
+	 * @param edit edition whose score we want to get.
 	 * @return cache value
 	 */
 	public double getScore(PNEdit edit) {
