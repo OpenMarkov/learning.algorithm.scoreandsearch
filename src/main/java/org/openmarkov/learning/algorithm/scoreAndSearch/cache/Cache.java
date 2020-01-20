@@ -97,10 +97,9 @@ public class Cache {
 
 	/**
 	 * Returns score for adding a link between tail and head
-	 *
 	 * @param tail
 	 * @param head
-	 * @return
+	 * @return the score for adding the link
 	 */
 	public double getAddScore(ProbNet learnedNet, Variable tail, Variable head) {
 		return deltaScoreAdd[orderedVariables.get(tail)][orderedVariables.get(head)];
@@ -111,7 +110,7 @@ public class Cache {
 	 *
 	 * @param tail
 	 * @param head
-	 * @return
+	 * @return the score for removing the link
 	 */
 	public double getRemoveScore(ProbNet learnedNet, Variable tail, Variable head) {
 		return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)];

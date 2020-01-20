@@ -101,9 +101,8 @@ public abstract class Metric implements PNUndoableEditListener {
 
 	/**
 	 * Scores the associated network given the edit.
-	 *
 	 * @param edit
-	 * @return
+	 * @return the score of the edit
 	 */
 	public double getScore(PNEdit edit) {
 		if (cache == null)
@@ -113,9 +112,8 @@ public abstract class Metric implements PNUndoableEditListener {
 
 	/**
 	 * Scores the associated network given the edit.
-	 *
 	 * @param edit
-	 * @return
+	 * @return the score of the edit
 	 */
 	protected double score(PNEdit edit) {
 		double newScore = 0;
